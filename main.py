@@ -25,6 +25,8 @@ def main():
             if event.type == pygame.QUIT:
                 return  # This breaks the loop and closes the program
 
+        player.update(dt)
+
         # 3. Draw the game
         screen.fill("black")  # Clear the screen with black
 
