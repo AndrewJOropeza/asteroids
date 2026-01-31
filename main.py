@@ -13,6 +13,10 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     
     # This is your game loop
@@ -25,12 +29,13 @@ def main():
             if event.type == pygame.QUIT:
                 return  # This breaks the loop and closes the program
 
-        player.update(dt)
+        updatable.update(dt)
 
         # 3. Draw the game
         screen.fill("black")  # Clear the screen with black
 
-        player.draw(screen)
+        for obj in drawable:
+            obj.draw(screen)
         
         # 4. Refresh the display
         pygame.display.flip() # This pushes the drawing to the monitor
