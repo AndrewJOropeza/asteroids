@@ -1,6 +1,8 @@
 import pygame
-from constants import *
+
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import Player
 
 def main():
     pygame.init()
@@ -10,6 +12,8 @@ def main():
     # Create the clock and dt variable
     clock = pygame.time.Clock()
     dt = 0
+
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     
     # This is your game loop
     while True:
@@ -23,6 +27,8 @@ def main():
 
         # 3. Draw the game
         screen.fill("black")  # Clear the screen with black
+
+        player.draw(screen)
         
         # 4. Refresh the display
         pygame.display.flip() # This pushes the drawing to the monitor
@@ -33,7 +39,7 @@ def main():
         dt = clock.tick(60) / 1000
         
         # Temporary print to see it working (remove before final submission)
-        print(dt)
+        # print(dt)
 
 if __name__ == "__main__":
     main()
