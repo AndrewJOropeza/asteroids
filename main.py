@@ -4,7 +4,12 @@ from logger import log_state
 
 def main():
     pygame.init()
+
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Create the clock and dt variable
+    clock = pygame.time.Clock()
+    dt = 0
     
     # This is your game loop
     while True:
@@ -21,6 +26,14 @@ def main():
         
         # 4. Refresh the display
         pygame.display.flip() # This pushes the drawing to the monitor
+
+        # Step 5: Update the clock and calculate dt
+        # .tick(60) returns the milliseconds since last call
+        # We divide by 1000 to convert to seconds
+        dt = clock.tick(60) / 1000
+        
+        # Temporary print to see it working (remove before final submission)
+        print(dt)
 
 if __name__ == "__main__":
     main()
